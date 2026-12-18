@@ -1,0 +1,30 @@
+Package: enbgeoshift
+Type: Package
+Title: Prediction and Uncertainty for Unseen Geometries in ENB2012
+Version: 0.0.0.9000
+Authors@R: person("Anonymous", email = "anonymous@example.com", role = c("aut", "cre"))
+Description: Evaluates prediction and uncertainty for building geometries
+    unseen in training, using the Energy Efficiency (ENB2012) dataset.
+    Six regression methods are compared under 100 random 80/20 splits
+    and leave-one-geometry-out (LOGO) validation, both with nested
+    cross-validation. For Bayesian additive regression trees (BART), the
+    package also summarises predictive uncertainty and interval coverage.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1
+Imports: 
+    dbarts,
+    glmnet,
+    ranger,
+    readxl,
+    stats,
+    utils,
+    withr,
+    xgboost
+Suggests: 
+    devtools,
+    ggplot2,
+    testthat (>= 3.0.0),
+    yaml
+Config/testthat/edition: 3

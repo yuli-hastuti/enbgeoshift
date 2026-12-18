@@ -1,0 +1,72 @@
+project:
+  name: "Random splits vs leave-one-geometry-out on the ENB2012 data"
+setting_version: "0.3.0"
+
+data:
+  path: "ENB-data/ENB2012_data.xlsx"
+  sheet: 1
+  predictors: [X1, X2, X3, X4, X5, X6, X7, X8]
+  responses: [Y1, Y2]
+  geometry_variables: [X1, X2, X3, X4, X5]
+
+methods: [ols, ridge, rf, et, xgboost, bart]
+
+seeds:
+  random_split_train_test: 2026
+  inner_cv_folds: 3026
+  cv_model_fit: 4000
+  cv_model_final_fit: 5000
+  model_fit_predictive: 6000
+
+num_threads: 1
+
+inner_cv:
+  number_of_folds: 5
+
+ridge:
+  lambda_max: 100
+  lambda_min: 0.000001
+  number_of_lambda: 100
+
+rf:
+  num_trees: 500
+  mtry: [1, 2, 3, 4, 5, 8]
+  node_size_min: [1, 2, 3, 4, 7, 8]
+
+et:
+  num_trees: 500
+  mtry: [2, 6, 8]
+  node_size_min: [1, 5]
+  num_random_splits: [1, 5]
+
+xgboost:
+  eta: [0.01, 0.1, 0.3, 0.5, 0.8, 1, 1.5, 2]
+  max_depth: [1, 2, 4, 6]
+  min_child_weight: [1]
+  subsample: 0.8
+  colsample_bytree: 0.8
+  nrounds: 1000
+
+bart:
+  ntree: 200
+  k: [1, 2, 3, 5]
+  sigdf: 3
+  sigquant: 0.9
+  base: 0.95
+  power: 2
+  nskip: 1000
+  ndpost: 2000
+  nchain: 4
+  nthread: 4
+  interval_level: 0.95
+
+random_evaluation:
+  number_of_runs: 100
+  train_proportion: 0.80
+
+
+statistical_test:
+  reference_method: bart
+  random_split: nadeau_bengio
+  adjust: holm
+  holm_family: method
