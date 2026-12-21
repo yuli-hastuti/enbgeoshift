@@ -1,5 +1,5 @@
 project:
-  name: "Random splits vs leave-one-geometry-out on the ENB2012 data"
+  name: "Prediction and uncertainty for unseen geometries in ENB2012"
 setting_version: "0.3.0"
 
 data:
